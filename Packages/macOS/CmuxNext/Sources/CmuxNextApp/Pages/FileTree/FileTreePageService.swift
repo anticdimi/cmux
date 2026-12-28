@@ -56,8 +56,8 @@ final class FileTreePageService: InternalPageProvider {
         _ = openTab(folder: folder, in: pane, link: link, machine: machine, focus: false, created: AgentBesidePlacement.placed(invocation, in: pane, then: nil))
     }
 
-    func openInPane(folder: URL, in pane: PaneController, link: AgentPaneGitLink?, machine: DaemonService? = nil, created: (@MainActor (SurfaceID) -> Void)? = nil, fallbackClose: (@MainActor () -> Void)? = nil) {
-        _ = openTab(folder: folder, in: pane, link: link, machine: machine, focus: true, created: created, fallbackClose: fallbackClose)
+    func openInPane(folder: URL, in pane: PaneController, link: AgentPaneGitLink?, machine: DaemonService? = nil, focus: Bool, created: (@MainActor (SurfaceID) -> Void)? = nil, fallbackClose: (@MainActor () -> Void)? = nil) {
+        _ = openTab(folder: folder, in: pane, link: link, machine: machine, focus: focus, created: created, fallbackClose: fallbackClose)
     }
 
     @discardableResult
